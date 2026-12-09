@@ -116,8 +116,7 @@ footer a { color:#d9d0cb; }
 .facts { display:flex; gap:48px; margin:0 0 32px; padding:18px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); }
 .facts dt { color:var(--mute); font-size:15px; } .facts dd { margin:2px 0 0; font:400 26px var(--display); }
 .facts .was { font-size:18px; }
-.biab-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start; }
-@media (max-width:860px) { .biab-photos { grid-template-columns:1fr 1fr; } .biab-photos figure:nth-child(3) { grid-column:1/-1; } .biab-photos figure:nth-child(3) img { aspect-ratio:4/3; object-position:50% 45%; } }
+.biab-photos { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
 .biab-photos figcaption { margin-top:12px; font-size:15px; color:var(--mute); line-height:1.4; } .biab-photos figcaption a { display:block; margin-top:2px; color:var(--lacquer); }
 .biab-photos figure { margin:0; }
 .biab-photos figure:nth-child(2) { margin-top:56px; }

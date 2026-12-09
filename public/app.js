@@ -131,7 +131,7 @@ async function loadMine() {
 init();
 
 // ---- photo viewer
-const PHOTOS = [1, 2, 3].map(n => ({ n, alt: document.querySelectorAll('.photo img')[n - 1]?.alt || '' }));
+const PHOTOS = [2, 3].map((n, i) => ({ n, alt: document.querySelectorAll('.photo img')[i]?.alt || '' }));
 let lbIndex = 0;
 const lb = $('lightbox');
 function lbShow(i) {
