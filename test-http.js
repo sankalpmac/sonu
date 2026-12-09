@@ -29,7 +29,7 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   const byName = Object.fromEntries(list.map(s => [s.name, s]));
   assert.equal(byName['Gel Manicure'].price_pence, 4200); assert.equal(byName['Gel Manicure'].was_pence, 6000);
   assert.deepEqual(Object.fromEntries(list.filter(s => s.bookable).map(s => [s.name, s.price_pence])),
-    { 'Gel Manicure': 4200, 'BIAB Manicure': 5500, 'Gel Extensions': 6000, 'Polish Manicure': 3500, 'Express Polish': 2500, 'Express Gel Manicure': 3000,
+    { 'Gel Manicure': 4200, 'Chrome Gel Manicure': 5200, 'BIAB Manicure': 5500, 'Gel Extensions': 6000, 'Polish Manicure': 3500, 'Express Polish': 2500, 'Express Gel Manicure': 3000,
       'Express Polish Pedicure': 2800, 'Express Naked Pedicure': 3800, 'Express Gel Pedicure': 3200 });
   for (const s of list.filter(x => x.bookable)) assert(s.price_pence <= s.was_pence * 0.7 + 1e-9, s.name + ' is not 30% off');
   assert.equal(byName['Press-Ons'].was_pence, null); assert.equal(byName['Press-Ons'].price_pence, 2000);
@@ -52,7 +52,7 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   assert.equal((await call(base, staffTok)('PUT', '/api/staff/me', { postcodes: 'SW1', availability: [{ weekday: 1, start: 540, end: 1020 }] })).status, 200);
 
   // customer accounts
-  assert.equal((await anon('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 600, serviceId: 2 })).status, 401); // must sign in
+  assert.equal((await anon('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 600, serviceId: byName['BIAB Manicure'].id })).status, 401); // must sign in
   const c = await anon('POST', '/api/auth/register', { name: 'Bob Jones', email: 'Bob@Example.com', phone: '07700 900123', password: 'password123' });
   assert.equal(c.status, 201); const tok = c.body.token, cust = call(base, tok);
   assert.equal((await anon('POST', '/api/auth/register', { name: 'x', email: 'bob@example.com', phone: '07700900123', password: 'password123' })).status, 409);
@@ -61,7 +61,7 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   assert.equal((await call(base, tok)('GET', '/api/staff/me')).status, 401); // customer token is not a staff token
 
   // booking: price/duration from menu; confirmation email + SMS queued and "sent"
-  const bk = await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 600, serviceId: 2, duration: 5 });
+  const bk = await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 600, serviceId: byName['BIAB Manicure'].id, duration: 5 });
   assert.equal(bk.status, 201); assert.equal(bk.body.end, 670); assert.equal(bk.body.price_pence, 5500);
   await tick();
   assert(sent.some(s => s.url.includes('resend') && s.body.includes('confirmed')), 'email sent');
@@ -71,15 +71,15 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   const mail = JSON.parse(sent.find(s => s.url.includes('resend')).body);
   assert(mail.text.includes('https://pay.example.com/biab') && mail.text.includes('support@sonu.org.uk'));
   assert.equal(mail.reply_to, 'support@sonu.org.uk');
-  assert.equal((await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 630, serviceId: 5 })).status, 400); // own overlap
-  assert.equal((await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 675, serviceId: 10 })).status, 400); // press-ons aren't appointments
+  assert.equal((await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 630, serviceId: byName['Express Polish'].id })).status, 400); // own overlap
+  assert.equal((await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 675, serviceId: byName['Press-Ons'].id })).status, 400); // press-ons aren't appointments
 
   // a second customer cannot see or cancel Bob's appointment
   const d = await anon('POST', '/api/auth/register', { name: 'Dee', email: 'dee@example.com', phone: '07700900555', password: 'password123' });
   const dee = call(base, d.body.token);
   assert.deepEqual((await dee('GET', '/api/my/appointments')).body, []);
   assert.equal((await dee('POST', '/api/my/cancel', { id: bk.body.id })).status, 404);
-  assert.equal((await dee('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 630, serviceId: 5 })).status, 409); // Alice busy
+  assert.equal((await dee('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 630, serviceId: byName['Express Polish'].id })).status, 409); // Alice busy
 
   // staff releases -> nobody else -> customer told; then new staff joins -> auto placed + told
   sent.length = 0;
@@ -94,9 +94,9 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   assert.equal((await cust('GET', '/api/my/appointments')).body[0].staff, 'Cara');
 
   // press-on orders reach staff; non-https links are ignored and fall back to the default https link
-  const ord = await cust('POST', '/api/order', { postcode: 'E1 6AN', serviceId: 10, notes: 'short square' });
+  const ord = await cust('POST', '/api/order', { postcode: 'E1 6AN', serviceId: byName['Press-Ons'].id, notes: 'short square' });
   assert.equal(ord.status, 201); assert.equal(ord.body.pay_url, 'https://pay.example.com/default');
-  const gel = await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: '2026-12-14', start: 600, serviceId: 1 });
+  const gel = await cust('POST', '/api/book', { postcode: 'SW1A 1AA', date: '2026-12-14', start: 600, serviceId: byName['Gel Manicure'].id });
   assert.equal(gel.body.pay_url, 'https://pay.example.com/default'); // javascript: link rejected
   await cust('POST', '/api/my/cancel', { id: gel.body.id });
   assert.equal((await call(base, staffTok)('GET', '/api/staff/orders')).body.length, 1);

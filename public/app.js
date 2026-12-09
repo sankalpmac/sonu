@@ -24,6 +24,8 @@ api('GET', '/api/services').then(list => {
     $('biabPrice').innerHTML = (biab.was_pence ? `<span class="was">${money(biab.was_pence)}</span>` : '') + money(biab.price_pence);
     $('biabBook').onclick = () => { $('service').value = biab.id; svcChanged(); };
   }
+  const chrome = list.find(s => s.name === 'Chrome Gel Manicure');
+  if (chrome) $('chromeBook').onclick = () => { $('service').value = chrome.id; svcChanged(); };
   $('service').innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}, ${s.bookable ? s.minutes + ' min, ' : ''}${money(s.price_pence, s.price_from)}${s.was_pence ? ` (was ${money(s.was_pence, s.price_from)})` : ''}</option>`).join('');
   svcChanged();
 });
@@ -129,7 +131,7 @@ async function loadMine() {
 init();
 
 // ---- photo viewer
-const PHOTOS = [1, 2].map(n => ({ n, alt: document.querySelectorAll('.photo img')[n - 1]?.alt || '' }));
+const PHOTOS = [1, 2, 3].map(n => ({ n, alt: document.querySelectorAll('.photo img')[n - 1]?.alt || '' }));
 let lbIndex = 0;
 const lb = $('lightbox');
 function lbShow(i) {

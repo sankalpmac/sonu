@@ -52,12 +52,12 @@ function open(file) {
     if (!db.prepare(`PRAGMA table_info(${tbl})`).all().some(c => c.name === col)) db.exec(`ALTER TABLE ${tbl} ADD COLUMN ${col} ${def}`);
   }
   const seed = db.prepare('INSERT OR IGNORE INTO services (name,minutes,price_pence,price_from,offer,bookable,sort) VALUES (?,?,?,?,?,?,?)');
-  [['Gel Manicure',45,4200,0,1,1],['BIAB Manicure',70,5500,0,1,1],['Gel Extensions',90,6000,1,0,1],['Polish Manicure',40,3500,0,0,1],
+  [['Gel Manicure',45,4200,0,1,1],['Chrome Gel Manicure',60,5200,0,1,1],['BIAB Manicure',70,5500,0,1,1],['Gel Extensions',90,6000,1,0,1],['Polish Manicure',40,3500,0,0,1],
    ['Express Polish',25,2500,0,0,1],['Express Gel Manicure',30,3000,0,0,1],['Express Polish Pedicure',40,2800,0,0,1],
    ['Express Naked Pedicure',35,3800,0,0,1],['Express Gel Pedicure',40,3200,0,0,1],['Press-Ons',null,2000,1,0,0]]
-    .forEach((s, i) => seed.run(s[0], s[1], s[2], s[3], s[4], s[5], i));
+    .forEach((s, i) => { seed.run(s[0], s[1], s[2], s[3], s[4], s[5], i); db.prepare('UPDATE services SET sort=? WHERE name=?').run(i, s[0]); });
   // Regular (non-sale) prices: each is the sale price / 0.7 rounded UP to a whole pound, so the sale is at least 30% off.
-  const regular = { 'Gel Manicure': 6000, 'BIAB Manicure': 7900, 'Gel Extensions': 8600, 'Polish Manicure': 5000, 'Express Polish': 3600,
+  const regular = { 'Gel Manicure': 6000, 'Chrome Gel Manicure': 7500, 'BIAB Manicure': 7900, 'Gel Extensions': 8600, 'Polish Manicure': 5000, 'Express Polish': 3600,
     'Express Gel Manicure': 4300, 'Express Polish Pedicure': 4000, 'Express Naked Pedicure': 5500, 'Express Gel Pedicure': 4600 };
   for (const [n, p] of Object.entries(regular)) db.prepare('UPDATE services SET regular_pence=? WHERE name=? AND regular_pence IS NULL').run(p, n);
   return db;
