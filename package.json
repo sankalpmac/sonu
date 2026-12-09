@@ -1,0 +1,7 @@
+{
+  "name": "postcode-booking-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node --no-warnings --env-file-if-exists=.env server.js", "test": "node --no-warnings test.js && node --no-warnings test-http.js" },
+  "engines": { "node": ">=22" }
+}

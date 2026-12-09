@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonu staff</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="muted">Staff</span><a class="logo" href="/">Sonu</a><div class="acct"><span id="who"></span></div></div></header>
+<main class="wrap" style="padding-top:48px;padding-bottom:80px;max-width:800px">
+  <div id="auth" class="panel">
+    <h3>Staff sign in</h3>
+    <div class="row"><div><label>Name</label><input id="sName" autocomplete="username"></div><div><label>Password</label><input id="sPass" type="password" autocomplete="current-password"></div></div>
+    <div id="regExtra" class="hidden"><label>Invite code (from the salon owner)</label><input id="sInvite" autocomplete="off">
+      <label>Postcode areas you cover (comma separated)</label><input id="sAreas" placeholder="SW1, E14, M"></div>
+    <div style="margin-top:14px"><button class="btn" id="signIn">Sign in</button> <button class="link" id="toggleReg" style="margin-left:12px">New here? Register</button></div>
+    <div id="authMsg"></div>
+  </div>
+  <div id="dash" class="hidden">
+    <div class="panel">
+      <h3>Your areas & availability</h3>
+      <label>Postcode areas you cover</label><input id="dAreas">
+      <div class="muted">Use an outward code (SW1) for one district or letters only (SW) for the whole area.</div>
+      <label>Weekly availability</label><div id="wins"></div>
+      <div style="margin-top:10px"><button class="link" id="addWin">+ Add time window</button></div>
+      <div style="margin-top:14px"><button class="btn" id="save">Save</button></div>
+      <div id="dashMsg"></div>
+    </div>
+    <div class="panel"><h3>Upcoming appointments</h3><div id="appts"></div></div>
+    <div class="panel"><h3>Press-on orders</h3><div id="orders"></div></div>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script src="/staff.js"></script>
+</body>
+</html>

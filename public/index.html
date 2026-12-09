@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonu | Manicures, pedicures and press-ons</title>
+<meta name="description" content="Book gel, BIAB and express manicures and pedicures with a technician who covers your postcode. Order press-ons instantly.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="promo hidden" id="promo" role="status"></div>
+<header class="top"><div class="wrap">
+  <nav><a href="#services">Treatments</a><a href="#how">How it works</a></nav>
+  <a class="logo" href="/">Sonu</a>
+  <div class="acct"><a href="#book" style="font-size:15px">Book</a><span id="navAccount"></span></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Manicures and pedicures, booked around your postcode.</h1>
+    <p>Choose a treatment, enter where you are, and see only the times when a technician who covers your area is free. Confirmed instantly, with a reminder the day before.</p>
+    <div class="cta"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#services">See prices</a></div>
+  </div>
+  <svg class="fan" viewBox="24 168 552 250" role="img" aria-label="Five manicured nail tips in different finishes: French, glossy red, ombre, pearl and deep plum">
+    <defs>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#17171a" flood-opacity=".16"/></filter>
+      <path id="n" d="M-44 0 Q0 -16 44 0 V-118 C44 -176 22 -218 0 -218 C-22 -218 -44 -176 -44 -118 Z"/>
+      <clipPath id="c"><use href="#n"/></clipPath>
+      <path id="g" d="M-29 -26 V-120 C-29 -166 -19 -194 -9 -206" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+      <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8283f"/><stop offset="1" stop-color="#85122a"/></linearGradient>
+      <linearGradient id="ombre" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f5ddd6"/><stop offset=".55" stop-color="#e5aeb3"/><stop offset="1" stop-color="#c97886"/></linearGradient>
+      <linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f4fb"/><stop offset=".5" stop-color="#cfc6dc"/><stop offset="1" stop-color="#f1ecf7"/></linearGradient>
+      <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52203a"/><stop offset="1" stop-color="#2a0f1f"/></linearGradient>
+      <path id="spark" d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="#fff"/>
+    </defs>
+    <g filter="url(#soft)">
+      <g class="nail" style="--x:78px;--y:402px;--r:-7deg;--i:0">
+        <use href="#n" fill="#f3e1d7"/><g clip-path="url(#c)"><path d="M-50 -150 Q0 -124 50 -150 V-230 H-50 Z" fill="#fff"/></g><use href="#g"/>
+      </g>
+      <g class="nail" style="--x:190px;--y:384px;--r:-3.5deg;--i:1"><use href="#n" fill="url(#red)"/><use href="#g"/></g>
+      <g class="nail" style="--x:300px;--y:376px;--r:0deg;--i:2"><use href="#n" fill="url(#ombre)"/><use href="#g"/></g>
+      <g class="nail" style="--x:410px;--y:384px;--r:3.5deg;--i:3">
+        <use href="#n" fill="url(#pearl)"/><use href="#g"/>
+        <use href="#spark" transform="translate(14 -150) scale(.9)"/><use href="#spark" transform="translate(-18 -92) scale(.6)"/><use href="#spark" transform="translate(20 -60) scale(.45)"/>
+      </g>
+      <g class="nail" style="--x:522px;--y:402px;--r:7deg;--i:4">
+        <use href="#n" fill="url(#plum)"/><path d="M-36 -62 Q0 -46 36 -62" fill="none" stroke="#c9a35c" stroke-width="2.5" stroke-linecap="round"/><use href="#g"/>
+      </g>
+    </g>
+  </svg>
+</div></div>
+
+<section id="services" class="block nude"><div class="wrap">
+  <h2>Treatments and prices</h2>
+  <p class="lede">Every treatment is booked for a fixed length of time, so what you see here is what goes in the diary.</p>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section id="biab" class="block"><div class="wrap biab">
+  <div class="biab-copy">
+    <h2>BIAB manicure</h2>
+    <p class="lede">A builder gel applied over your natural nails to add strength and a smooth, glossy finish. Shown here in a shimmering taupe.</p>
+    <dl class="facts"><div><dt>Time</dt><dd id="biabTime">70 minutes</dd></div><div><dt>Price</dt><dd id="biabPrice"></dd></div></dl>
+    <a class="btn" id="biabBook" href="#book">Book a BIAB manicure</a>
+  </div>
+  <div class="biab-photos">
+    <figure><button class="photo" data-i="0" aria-label="View photo 1 full size"><picture><source type="image/webp" srcset="/img/biab-1-640.webp 640w, /img/biab-1-1000.webp 1000w, /img/biab-1-1440.webp 1440w, /img/biab-1-1932.webp 1932w" sizes="(max-width:860px) 44vw, 400px"><img src="/img/biab-1-1000.jpg" srcset="/img/biab-1-640.jpg 640w, /img/biab-1-1000.jpg 1000w, /img/biab-1-1440.jpg 1440w, /img/biab-1-1932.jpg 1932w" sizes="(max-width:860px) 44vw, 400px" width="1932" height="2576" loading="lazy" decoding="async" alt="Both hands resting on a marble surface, showing a short glossy taupe BIAB manicure with a pearl shimmer"></picture></button></figure>
+    <figure><button class="photo" data-i="1" aria-label="View photo 2 full size"><picture><source type="image/webp" srcset="/img/biab-2-640.webp 640w, /img/biab-2-1000.webp 1000w, /img/biab-2-1440.webp 1440w, /img/biab-2-1932.webp 1932w" sizes="(max-width:860px) 44vw, 400px"><img src="/img/biab-2-1000.jpg" srcset="/img/biab-2-640.jpg 640w, /img/biab-2-1000.jpg 1000w, /img/biab-2-1440.jpg 1440w, /img/biab-2-1932.jpg 1932w" sizes="(max-width:860px) 44vw, 400px" width="1932" height="2576" loading="lazy" decoding="async" alt="Close-up of a hand with four short, square-oval nails in a glossy taupe BIAB finish with a soft pearl shimmer"></picture></button></figure>
+  </div>
+</div></section>
+
+<section id="how" class="block nude"><div class="wrap">
+  <h2>How booking works</h2>
+  <p class="lede">No calls or messages back and forth.</p>
+  <div class="how">
+    <div><h3>Choose your treatment</h3><p>See exactly how long it takes and what it costs before you commit to anything.</p></div>
+    <div><h3>Enter your postcode</h3><p>We show only the times when a technician covering your area is genuinely free. Appointments never overlap.</p></div>
+    <div><h3>Get confirmed</h3><p>A confirmation arrives by email and text straight away, and a reminder the day before. If plans change on our side, we find you a new technician and tell you.</p></div>
+  </div>
+</div></section>
+
+<section id="book" class="block nude"><div class="wrap">
+  <h2>Book your appointment</h2>
+  <p class="lede" id="bookSub">Create an account or sign in to book and manage your appointments.</p>
+  <p class="muted" id="help" style="margin:-40px 0 40px"></p>
+  <div class="cols">
+    <div>
+      <div class="panel" id="authPanel">
+        <div class="tabs"><button id="tabLogin" class="on">Sign in</button><button id="tabReg">Create account</button></div>
+        <div id="regFields" class="hidden">
+          <label for="rName">Full name</label><input id="rName" autocomplete="name">
+          <label for="rPhone">Mobile number</label><input id="rPhone" type="tel" autocomplete="tel">
+        </div>
+        <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email">
+        <label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+        <div style="margin-top:28px"><button class="btn" id="authBtn">Sign in</button> <button class="link" id="forgot" style="margin-left:18px">Forgot password?</button></div>
+        <div id="authMsg"></div>
+      </div>
+      <div class="panel hidden" id="resetPanel">
+        <h3>Choose a new password</h3>
+        <label for="newPass">New password</label><input id="newPass" type="password" autocomplete="new-password">
+        <div style="margin-top:28px"><button class="btn" id="resetBtn">Save password</button></div><div id="resetMsg"></div>
+      </div>
+
+      <div class="panel hidden" id="bookPanel">
+        <h3>Your appointment</h3>
+        <label for="service">Treatment</label><select id="service"></select>
+        <div class="muted" id="svcNote" style="margin-top:8px"></div>
+        <label for="postcode">Your postcode</label><input id="postcode" placeholder="e.g. SW1A 1AA" autocomplete="postal-code">
+        <div id="apptFields">
+          <label for="date">Date</label><input id="date" type="date">
+          <div id="slotArea"></div>
+          <div style="margin-top:28px"><button class="btn hidden" id="confirm">Confirm booking</button></div>
+        </div>
+        <div id="orderFields" class="hidden">
+          <label for="notes">Notes (size, shape, colour)</label><input id="notes" maxlength="500">
+          <div style="margin-top:28px"><button class="btn" id="orderBtn">Place order</button></div>
+          <div class="muted" style="margin-top:12px">Press-ons need no appointment. We'll confirm your order by message.</div>
+        </div>
+        <div id="bookMsg"></div>
+      </div>
+    </div>
+    <div class="panel hidden" id="minePanel">
+      <h3>Your appointments</h3>
+      <div id="mine" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">Close</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">Previous</button>
+  <picture><source id="lbWebp" type="image/webp"><img id="lbImg" alt=""></picture>
+  <button class="lb-nav next" id="lbNext" aria-label="Next photo">Next</button>
+</dialog>
+<footer><div class="wrap">
+  <p class="big">Sonu</p>
+  <div><span><span id="domain">sonu.org.uk</span><span id="contact"></span></span><a href="/staff.html">Staff sign in</a></div>
+</div></footer>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
