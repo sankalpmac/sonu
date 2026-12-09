@@ -43,3 +43,7 @@ charged and recorded on the booking. It runs to `SALE_END` (default `2026-12-31`
 from 1 January the regular prices apply and the banner disappears. Set `SALE_END=` (empty) to switch it off, or a new date to extend it
 (`SALE_LABEL`, `SALE_PERCENT` change the banner wording; the real discount is whatever the two prices say).
 Remember to change your payment links to the regular amounts when the sale ends, since they are fixed amounts at your payment provider.
+
+## Netlify in front of Render
+
+`netlify.toml` makes Netlify serve the website files from `public/` and forward `/api/*` to the booking server on Render. Connect the repo in Netlify (no build command, publish directory `public`), add `sonu.org.uk` as the Netlify domain, and in Render set `CLIENT_IP_HEADER=x-nf-client-connection-ip` and `BASE_URL=https://sonu.org.uk`. Do not add the domain to Render as well. The Render address still works directly, so the rate limits can be dodged by anyone who finds it; keep that address private.

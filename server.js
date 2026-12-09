@@ -34,7 +34,8 @@ function createApp(env = process.env, opts = {}) {
     req.on('data', c => { n += c.length; if (n > 100_000) { reject(new Err('Body too large', 413)); req.destroy(); } else chunks.push(c); });
     req.on('end', () => { try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks)) : {}); } catch { reject(new Err('Invalid JSON')); } });
   });
-  const ipOf = req => (env.TRUST_PROXY === '1' ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() : '') || req.socket.remoteAddress || '?';
+  // CLIENT_IP_HEADER: name of a header a front proxy sets to the real visitor IP (Netlify: x-nf-client-connection-ip). Only set it when all traffic comes through that proxy.
+  const ipOf = req => (env.CLIENT_IP_HEADER && String(req.headers[env.CLIENT_IP_HEADER.toLowerCase()] || '').trim().slice(0, 64)) || (env.TRUST_PROXY === '1' ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() : '') || req.socket.remoteAddress || '?';
   const limit = (key, max, ms, msg = 'Too many attempts, please try again later') => { if (!allow(key, max, ms)) throw new Err(msg, 429); };
   const tokenOf = req => (req.headers.authorization || '').replace(/^Bearer /, '');
   const authed = (req, kind) => {
