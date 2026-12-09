@@ -3,6 +3,7 @@ services:
     name: sonu
     runtime: docker
     plan: starter            # a persistent disk needs a paid instance
+    region: frankfurt        # closest to UK customers; cannot be changed after creation
     healthCheckPath: /api/config
     disk:
       name: data
