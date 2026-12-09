@@ -25,7 +25,7 @@ function payLinks(env) {
 
 function makeNotifier(db, env = process.env, fetchImpl = globalThis.fetch) {
   const payUrl = payLinks(env), support = env.CONTACT_EMAIL || '';
-  const salon = env.SALON_NAME || 'Sonu', base = env.BASE_URL || '';
+  const salon = env.SALON_NAME || 'SONU', base = env.BASE_URL || '';
   const emailOn = !!(env.RESEND_API_KEY && env.MAIL_FROM);
   const smsOn = !!(env.TWILIO_SID && env.TWILIO_TOKEN && env.TWILIO_FROM);
   const log = (...a) => { if (env.NODE_ENV !== 'test') console.log(...a); };

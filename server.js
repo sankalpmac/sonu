@@ -13,7 +13,7 @@ function createApp(env = process.env, opts = {}) {
   const allow = makeLimiter();
   const { Err } = sched;
   const PUBLIC = path.join(__dirname, 'public');
-  const SITE = { name: env.SALON_NAME || 'Sonu', domain: env.DOMAIN || 'sonu.org.uk', email: env.CONTACT_EMAIL || null };
+  const SITE = { name: env.SALON_NAME || 'SONU', domain: env.DOMAIN || 'sonu.org.uk', email: env.CONTACT_EMAIL || null };
 
   // staff may only register with an invite code; generated once and shown in the server log if not provided
   let invite = env.STAFF_INVITE_CODE || db.prepare("SELECT value FROM settings WHERE key='invite'").get()?.value;

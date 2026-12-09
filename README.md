@@ -1,4 +1,4 @@
-# Sonu — sonu.org.uk
+# SONU — sonu.org.uk
 
 Booking website: customers browse treatments, create an account, book by postcode; staff manage areas and availability.
 Node 22, no npm dependencies, SQLite storage. `npm start` → http://localhost:3000. `npm test` runs all tests.

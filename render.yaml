@@ -12,12 +12,12 @@ services:
     envVars:
       - { key: DOMAIN,        value: sonu.org.uk }
       - { key: BASE_URL,      value: "https://sonu.org.uk" }
-      - { key: SALON_NAME,    value: Sonu }
+      - { key: SALON_NAME,    value: SONU }
       - { key: SALON_TZ,      value: Europe/London }
       - { key: STAFF_INVITE_CODE, sync: false }
       - { key: CONTACT_EMAIL, value: support@sonu.org.uk }
       - { key: RESEND_API_KEY, sync: false }
-      - { key: MAIL_FROM,     value: "Sonu <hello@sonu.org.uk>" }   # sonu.org.uk must be verified in Resend
+      - { key: MAIL_FROM,     value: "SONU <hello@sonu.org.uk>" }   # sonu.org.uk must be verified in Resend
       - { key: PAYMENT_LINK,  sync: false }   # optional default https payment link
       - { key: PAYMENT_LINKS, sync: false }   # optional JSON: {"Gel Manicure":"https://..."}
       - { key: TWILIO_SID,    sync: false }
