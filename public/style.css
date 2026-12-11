@@ -102,6 +102,8 @@ input:focus, select:focus { outline:none; border-bottom:2px solid var(--lacquer)
 
 footer { background:var(--ink); color:#d9d0cb; padding:72px 0 40px; }
 footer .big { font:400 clamp(56px,10vw,120px)/1 var(--display); color:var(--porcelain); margin:0 0 40px; letter-spacing:.12em; }
+footer .big { margin-bottom:16px; }
+footer .meaning { font:400 clamp(18px,2.2vw,24px)/1.4 var(--display); color:#d9d0cb; margin:0 0 40px; }
 footer .wrap > div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; border-top:1px solid #3a3638; padding-top:22px; font-size:15px; }
 footer a { color:#d9d0cb; }
 
