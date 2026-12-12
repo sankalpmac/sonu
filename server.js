@@ -78,6 +78,22 @@ function createApp(env = process.env, opts = {}) {
       send(res, 200, { slots, next: slots.length ? [] : sched.nextAvailable(normPostcode(pc), date, svc.minutes) });
     },
 
+    // Public: free times over the coming days, no names. Postcode is optional (without one, any technician counts).
+    'GET /api/week': async (req, res, url) => {
+      limit('week:' + ipOf(req), 60, 60_000);
+      const svc = db.prepare('SELECT id, name, minutes FROM services WHERE id=? AND bookable=1').get(Number(url.searchParams.get('service')));
+      if (!svc) throw new Err('Choose a service');
+      const pc = url.searchParams.get('postcode');
+      if (pc && !validPostcode(pc)) throw new Err('Enter a valid UK postcode');
+      const from = sched.today(), days = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(from + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + i);
+        const date = d.toISOString().slice(0, 10);
+        days.push({ date, times: sched.slots(pc ? normPostcode(pc) : null, date, svc.minutes) });
+      }
+      send(res, 200, { service: svc, days });
+    },
+
     // ---- customer accounts ----
     'POST /api/auth/register': async (req, res) => {
       limit('auth:' + ipOf(req), 10, 15 * 60_000);

@@ -105,7 +105,7 @@ function makeScheduler(db, now = () => new Date(), hooks = {}) {
 
   function freeStaff(postcode, date, start, end, ignoreId) {
     const wd = weekday(date);
-    return q('SELECT * FROM staff').filter(s => covers(s.postcodes.split(','), postcode)).filter(s => {
+    return q('SELECT * FROM staff').filter(s => postcode == null || covers(s.postcodes.split(','), postcode)).filter(s => {
       const inWindow = one(`SELECT 1 x FROM availability WHERE staff_id=? AND weekday=? AND start_min<=? AND end_min>=?`, s.id, wd, start, end);
       if (!inWindow) return false;
       const clash = q(`SELECT start_min, end_min FROM appointments WHERE staff_id=? AND date=? AND status IN ('booked') AND id IS NOT ?`, s.id, date, ignoreId ?? null)

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Available this week | SONU</title>
+<meta name="description" content="Free appointment times at SONU over the next seven days.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="promo hidden" id="promo" role="status"></div>
+<header class="top"><div class="wrap">
+  <nav><a href="/#services">Treatments</a><a href="/week.html">This week</a><a href="/#how">How it works</a></nav>
+  <a class="logo" href="/">SONU</a>
+  <div class="acct"><a class="btn sm" href="/#book">Book now</a></div>
+</div></header>
+
+<main>
+<section class="block"><div class="wrap week">
+  <h1>Available this week</h1>
+  <p class="lede">Free times over the next seven days. Pick one and we'll take you to the booking form.</p>
+  <div class="week-controls">
+    <div><label for="wService">Treatment</label><select id="wService"></select></div>
+    <div><label for="wPostcode">Your postcode (optional)</label><input id="wPostcode" placeholder="e.g. SW1A 1AA" autocomplete="postal-code"></div>
+    <button class="btn" id="wGo" type="button">Show times</button>
+  </div>
+  <div id="wMsg" aria-live="polite"></div>
+  <div id="wDays" class="week-days"></div>
+  <div class="week-share hidden" id="wShare">
+    <h2>Share these times</h2>
+    <p class="muted">Download a picture sized for an Instagram story. It shows up to three times a day, taken from the live diary.</p>
+    <button class="btn ghost" id="wStory" type="button">Download story picture</button>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="big">SONU</p>
+  <p class="meaning">SONU stands for Style &amp; Originality of Nails with Uniqueness.</p>
+  <p class="muted" id="help"></p>
+</div></footer>
+<script src="/common.js"></script>
+<script src="/week.js"></script>
+</body>
+</html>

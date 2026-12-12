@@ -27,6 +27,9 @@ api('GET', '/api/services').then(list => {
   const chrome = list.find(s => s.name === 'Chrome Gel Manicure');
   if (chrome) $('chromeBook').onclick = () => { $('service').value = chrome.id; svcChanged(); };
   $('service').innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}, ${s.bookable ? s.minutes + ' min, ' : ''}${money(s.price_pence, s.price_from)}${s.was_pence ? ` (was ${money(s.was_pence, s.price_from)})` : ''}</option>`).join('');
+  const q = new URLSearchParams(location.search);
+  if (q.get('service') && list.some(s => s.bookable && String(s.id) === q.get('service'))) $('service').value = q.get('service');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '')) $('date').value = q.get('date');
   svcChanged();
 });
 

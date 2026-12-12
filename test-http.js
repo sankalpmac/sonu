@@ -50,6 +50,18 @@ const tick = () => new Promise(r => setTimeout(r, 30));
   const reg = await anon('POST', '/api/staff/register', { name: 'Alice', password: 'longenough1', postcodes: 'SW1', invite: 'letmein' });
   assert.equal(reg.status, 201); const staffTok = reg.body.token;
   assert.equal((await call(base, staffTok)('PUT', '/api/staff/me', { postcodes: 'SW1', availability: [{ weekday: 1, start: 540, end: 1020 }] })).status, 200);
+  { // public weekly view: real free times, no staff details, optional postcode
+    const wk = await anon('GET', '/api/week?service=' + byName['Gel Manicure'].id);
+    assert.equal(wk.status, 200); assert.equal(wk.body.days.length, 7);
+    assert.ok(wk.body.days.some(d => d.times.length), 'some day has a free time');
+    assert.ok(!JSON.stringify(wk.body).includes('Alice'));
+    const sw = await anon('GET', '/api/week?service=' + byName['Gel Manicure'].id + '&postcode=SW1A1AA');
+    assert.deepEqual(sw.body.days, wk.body.days);
+    const far = await anon('GET', '/api/week?service=' + byName['Gel Manicure'].id + '&postcode=M11AE');
+    assert.ok(far.body.days.every(d => d.times.length === 0), 'a postcode nobody covers has no times');
+    assert.equal((await anon('GET', '/api/week?service=' + byName['Press-Ons'].id)).status, 400);
+    assert.equal((await anon('GET', '/api/week?service=' + byName['Gel Manicure'].id + '&postcode=nope')).status, 400);
+  }
 
   // customer accounts
   assert.equal((await anon('POST', '/api/book', { postcode: 'SW1A 1AA', date: MON, start: 600, serviceId: byName['BIAB Manicure'].id })).status, 401); // must sign in
